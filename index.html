@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yashwanth Naidu A S | Analyst • Editor • Web Creator</title>
+  <!-- Google Fonts: Inter & Orbitron for futuristic neon headers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for Crisp Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#030712',
+            neonCyan: '#00f3ff',
+            neonRoyal: '#0066ff',
+            neonBlue: '#0284c7',
+            deepSlate: '#0b1221',
+          },
+          boxShadow: {
+            'neon': '0 0 16px rgba(0, 243, 255, 0.35), 0 0 36px rgba(0, 102, 255, 0.22)',
+            'neon-strong': '0 0 26px rgba(0, 243, 255, 0.65), 0 0 60px rgba(0, 102, 255, 0.42)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base dark background & custom scrollbar */
+    body {
+      background-color: #030712;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030712;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00f3ff, #0066ff);
+      border-radius: 9999px;
+    }
+
+    /* Neon Text & Glassmorphism Utilities */
+    .neon-text {
+      text-shadow: 0 0 12px rgba(0, 243, 255, 0.65), 0 0 28px rgba(0, 102, 255, 0.45);
+    }
+
+    .glass-card {
+      background: rgba(11, 18, 33, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 243, 255, 0.2);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 243, 255, 0.7);
+      box-shadow: 0 0 28px rgba(0, 243, 255, 0.24), 0 0 45px rgba(0, 102, 255, 0.16);
+      transform: translateY(-4px);
+    }
+
+    /* Static Neon Ring around Profile Picture (No rotation or movement) */
+    .avatar-ring {
+      background: linear-gradient(135deg, #00f3ff, #0066ff, #0284c7, #00f3ff);
+    }
+
+    /* ===================================================================== */
+    /* RELIABLE PURE CSS KEYFRAME CURTAIN ANIMATIONS                         */
+    /* ===================================================================== */
+    @keyframes curtainSlideLeft {
+      0%, 45% { transform: translateX(0); }
+      100% { transform: translateX(-102%); }
+    }
+    @keyframes curtainSlideRight {
+      0%, 45% { transform: translateX(0); }
+      100% { transform: translateX(102%); }
+    }
+    @keyframes curtainBadgeFade {
+      0%, 40% { opacity: 1; transform: scale(1); }
+      65%, 100% { opacity: 0; transform: scale(0.95); }
+    }
+    @keyframes curtainOverlayPassThrough {
+      0%, 95% { pointer-events: auto; visibility: visible; }
+      100% { pointer-events: none; visibility: hidden; }
+    }
+
+    #curtain-overlay {
+      animation: curtainOverlayPassThrough 2.6s forwards;
+    }
+    #curtain-left {
+      animation: curtainSlideLeft 2.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    }
+    #curtain-right {
+      animation: curtainSlideRight 2.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    }
+    #curtain-content {
+      animation: curtainBadgeFade 2.2s ease-out forwards;
+    }
+
+    .curtain-panel {
+      transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .curtain-open-left {
+      animation: none !important;
+      transform: translateX(-102%) !important;
+    }
+    .curtain-open-right {
+      animation: none !important;
+      transform: translateX(102%) !important;
+    }
+    .curtain-fade-out {
+      animation: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Typing Cursor Blink */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 0.9s infinite;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- ===================================================================== -->
+  <!-- 1. FULL-SCREEN DUAL-PANEL STAGE CURTAINS INTRO OVERLAY                -->
+  <!-- ===================================================================== -->
+  <div id="curtain-overlay" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden cursor-pointer select-none" title="Click, tap, or press any key to enter immediately">
+    <!-- Left Curtain Panel -->
+    <div id="curtain-left" class="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-br from-[#020617] via-[#061534] to-[#030712] border-r-2 border-cyan-400/70 shadow-[12px_0_45px_rgba(0,243,255,0.28)]">
+      <!-- Vertical neon-blue theatrical curtain folds -->
+      <div class="w-full h-full opacity-25 bg-[repeating-linear-gradient(90deg,transparent,transparent_36px,rgba(0,243,255,0.16)_38px,rgba(0,102,255,0.12)_42px)]"></div>
+    </div>
+
+    <!-- Right Curtain Panel -->
+    <div id="curtain-right" class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-[#020617] via-[#061534] to-[#030712] border-l-2 border-cyan-400/70 shadow-[-12px_0_45px_rgba(0,243,255,0.28)]">
+      <div class="w-full h-full opacity-25 bg-[repeating-linear-gradient(90deg,transparent,transparent_36px,rgba(0,243,255,0.16)_38px,rgba(0,102,255,0.12)_42px)]"></div>
+    </div>
+
+    <!-- Center Welcome Badge -->
+    <div id="curtain-content" class="relative z-10 text-center px-6 max-w-2xl">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full border border-cyan-400/50 bg-cyan-950/70 text-cyan-300 text-xs font-semibold tracking-widest uppercase shadow-neon">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+        Interactive Neon Portfolio
+      </div>
+      <h1 class="font-display text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-wider neon-text mb-3">
+        Welcome to My Profile
+      </h1>
+      <p class="text-cyan-300 font-display text-base sm:text-xl tracking-widest uppercase font-bold">
+        Yashwanth Naidu A S
+      </p>
+      <p class="mt-6 text-xs text-slate-400 animate-pulse">
+        Curtains opening automatically — or click / tap anywhere to enter now
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. INTERACTIVE NEON PARTICLE & CYBER GRID BACKGROUND CANVAS           -->
+  <!-- ===================================================================== -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full -z-10 pointer-events-none"></canvas>
+
+  <!-- Toast Notification Banner (Clean replacement for alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-40 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-900/95 border border-cyan-400 text-cyan-100 shadow-neon">
+      <i class="fa-solid fa-circle-check text-cyan-400 text-lg"></i>
+      <span id="toast-message" class="text-sm font-medium">Action completed!</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. STICKY GLASSMORPHISM NAVIGATION BAR                                -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#030712]/85 border-b border-cyan-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-slate-950 font-display font-extrabold text-lg shadow-neon group-hover:scale-105 transition">
+          YN
+        </div>
+        <span class="font-display font-bold text-white tracking-wider text-sm sm:text-base">
+          YASHWANTH<span class="text-cyan-400">.NAIDU</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-cyan-400 transition">About</a>
+        <a href="#skills" class="hover:text-cyan-400 transition">Skills</a>
+        <a href="#projects" class="hover:text-cyan-400 transition">Portfolio</a>
+        <button type="button" onclick="replayCurtains()" class="text-xs px-3 py-1.5 rounded-lg border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-cyan-300 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-masks-theater text-cyan-400"></i> Replay Intro
+        </button>
+        <a href="#contact" class="px-4 py-2 rounded-lg bg-cyan-500/10 border border-cyan-400/50 text-cyan-300 hover:bg-cyan-400 hover:text-slate-950 font-semibold transition shadow-neon">
+          Connect
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#060d1f] border-b border-cyan-500/20 px-6 py-4 space-y-3">
+      <a href="#about" class="block py-2 text-slate-200 hover:text-cyan-400">About</a>
+      <a href="#skills" class="block py-2 text-slate-200 hover:text-cyan-400">Skills</a>
+      <a href="#projects" class="block py-2 text-slate-200 hover:text-cyan-400">Portfolio</a>
+      <button type="button" onclick="replayCurtains(); document.getElementById('mobile-menu').classList.add('hidden');" class="block w-full text-left py-2 text-slate-300 hover:text-cyan-400">
+        <i class="fa-solid fa-masks-theater text-cyan-400 mr-1.5"></i> Replay Intro
+      </button>
+      <a href="#contact" class="block py-2 text-cyan-400 font-semibold">Contact Me</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 4. HERO SECTION WITH GLOWING PORTRAIT FRAME & TYPING EFFECT           -->
+  <!-- ===================================================================== -->
+  <main>
+    <section id="home" class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Column: Intro & Quick Actions -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-300 text-xs sm:text-sm font-medium">
+            <i class="fa-solid fa-location-dot text-cyan-400"></i>
+            <span>Anekal, Bengaluru, Karnataka</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+            Hi, I'm <br class="hidden sm:block" />
+            <span class="bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-500 bg-clip-text text-transparent neon-text">
+              Yashwanth Naidu A S
+            </span>
+          </h1>
+
+          <!-- Dynamic Typing Subtitle -->
+          <div class="h-9 flex items-center justify-center lg:justify-start text-lg sm:text-2xl font-semibold text-slate-200">
+            <span class="text-cyan-400 mr-2">&gt;</span>
+            <span id="typing-text" class="text-cyan-200"></span>
+            <span class="cursor-blink text-cyan-400 font-bold ml-0.5">|</span>
+          </div>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            <strong class="text-cyan-300 font-semibold">MBA in Business Analytics</strong> scholar &amp; <strong class="text-cyan-300 font-semibold">BCA Graduate</strong> transforming complex data into clear business intelligence, high-impact motion edits, and responsive interactive websites.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 font-bold text-sm sm:text-base shadow-neon hover:shadow-neon-strong hover:scale-[1.02] transition flex items-center gap-2">
+              <i class="fa-solid fa-rocket"></i> Explore My Work
+            </a>
+
+            <a href="https://www.linkedin.com/in/yashwanth-naidu-a-s-72b7a2390?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-slate-900/90 border border-cyan-400/50 text-cyan-300 hover:bg-cyan-400/15 font-semibold text-sm sm:text-base transition flex items-center gap-2">
+              <i class="fa-brands fa-linkedin text-lg"></i> LinkedIn Profile
+            </a>
+          </div>
+
+          <!-- Direct Contact Quick Pill -->
+          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-sm text-slate-300">
+            <a href="tel:+918792135634" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900/80 border border-slate-700 hover:border-cyan-400 transition">
+              <i class="fa-solid fa-phone text-cyan-400"></i>
+              <span>+91 8792135634</span>
+            </a>
+            <button onclick="copyToClipboard('+91 8792135634', 'Phone number +91 8792135634 copied!')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 hover:bg-cyan-400 hover:text-slate-950 transition text-xs font-semibold">
+              <i class="fa-regular fa-copy"></i> Copy Number
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Static Glowing Profile Photo Frame -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative select-none">
+            <!-- Static Outer Neon Glow Ring -->
+            <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full p-1.5 avatar-ring shadow-neon-strong">
+              <div class="w-full h-full rounded-full bg-[#060d1f] p-2 flex items-center justify-center overflow-hidden relative">
+                
+                <!-- Exclusive Portrait (Yashu.jpeg) in completely static position -->
+                <img
+                  id="profile-img"
+                  src="C:\Users\yashwanth\OneDrive\Desktop\Yashu.jpeg"
+                  alt="Yashwanth Naidu A S"
+                  draggable="false"
+                  class="w-full h-full object-cover object-top rounded-full pointer-events-none"
+                  onerror="this.classList.add('hidden'); document.getElementById('default-avatar-svg').classList.remove('hidden');"
+                />
+
+                <!-- Fallback Stylized Neon SVG Avatar (Displays only if Yashu.jpeg is not found in directory) -->
+                <svg id="default-avatar-svg" viewBox="0 0 240 240" class="hidden w-full h-full rounded-full bg-gradient-to-b from-[#0a192f] to-[#030712]" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#00f3ff" />
+                      <stop offset="100%" stop-color="#0284c7" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Tech Grid Accent -->
+                  <circle cx="120" cy="120" r="110" fill="none" stroke="rgba(0,243,255,0.22)" stroke-width="1.5" stroke-dasharray="6 6" />
+                  <!-- Stylized Portrait Silhouette -->
+                  <circle cx="120" cy="86" r="36" fill="url(#neonGrad)" opacity="0.92" />
+                  <path d="M54 202 C54 156, 186 156, 186 202 Z" fill="url(#neonGrad)" opacity="0.88" />
+                  <!-- Monogram Overlay -->
+                  <text x="120" y="190" text-anchor="middle" fill="#030712" font-family="Orbitron, sans-serif" font-weight="800" font-size="22">YN</text>
+                </svg>
+
+              </div>
+            </div>
+
+            <!-- Static Skill Badges around Photo -->
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/95 border border-cyan-400/50 text-xs font-semibold text-cyan-300 shadow-neon absolute -top-2 -left-6">
+              <i class="fa-solid fa-chart-line text-cyan-400"></i> Business Analyst
+            </div>
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/95 border border-cyan-400/50 text-xs font-semibold text-cyan-300 shadow-neon absolute bottom-8 -right-8">
+              <i class="fa-solid fa-film text-cyan-400"></i> Video Editor
+            </div>
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/95 border border-cyan-400/50 text-xs font-semibold text-cyan-300 shadow-neon absolute -bottom-3 left-2">
+              <i class="fa-solid fa-code text-cyan-400"></i> Web Creator
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SECTION 01: ABOUT ME & ACADEMIC FOUNDATION                         -->
+    <!-- ===================================================================== -->
+    <section id="about" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+      <div class="glass-card rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-cyan-500/20 pb-6 mb-8">
+          <div>
+            <span class="text-cyan-400 font-display text-xs tracking-widest uppercase">01 // Profile Overview</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">About Me &amp; Academic Foundation</h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs sm:text-sm text-cyan-300 bg-cyan-950/60 border border-cyan-400/30 px-4 py-2 rounded-xl">
+            <i class="fa-solid fa-sparkles text-cyan-400"></i>
+            <span>Analytical Precision × Creative Storytelling</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-4 text-slate-300 leading-relaxed text-sm sm:text-base">
+            <p>
+              I am <strong class="text-white">Yashwanth Naidu A S</strong>, based in <strong class="text-cyan-300">Anekal, Bengaluru</strong>. My work sits at the intersection of quantitative problem-solving and visual creativity. With a computer applications background and advanced business analytics training, I turn raw datasets into actionable strategic stories.
+            </p>
+            <p>
+              Alongside statistical modeling, SQL querying, and interactive Power BI dashboards, I specialize in kinetic motion video editing, graphic branding, and building sleek, responsive web experiences from the ground up.
+            </p>
+          </div>
+
+          <!-- Academic Credentials Cards -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-2xl bg-[#040a17] border border-cyan-400/35 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400 shrink-0 mt-0.5">
+                <i class="fa-solid fa-graduation-cap text-lg"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-cyan-400 uppercase tracking-wider">2025 – 2027</span>
+                <h3 class="text-white font-bold text-base">MBA in Business Analytics</h3>
+                <p class="text-slate-400 text-xs sm:text-sm mt-0.5">Surana College (Autonomous), Kengeri Campus, Bengaluru</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#040a17] border border-blue-500/30 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/40 flex items-center justify-center text-blue-400 shrink-0 mt-0.5">
+                <i class="fa-solid fa-laptop-code text-lg"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Undergraduate Degree</span>
+                <h3 class="text-white font-bold text-base">Bachelor of Computer Applications (BCA)</h3>
+                <p class="text-slate-400 text-xs sm:text-sm mt-0.5">Data Science, Programming, Databases &amp; Web Technologies</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. SECTION 02: CORE COMPETENCIES & TECH STACK                         -->
+    <!-- ===================================================================== -->
+    <section id="skills" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-cyan-400 font-display text-xs tracking-widest uppercase">02 // Technical &amp; Creative Stack</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2 neon-text">Core Skills &amp; Expertise</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          A multidisciplinary toolkit spanning business intelligence, statistical programming, motion editing, and front-end web creation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Pillar 1: Data & Business Analytics -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400 text-xl mb-5 shadow-neon">
+              <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Data &amp; Business Analytics</h3>
+            <p class="text-slate-400 text-xs sm:text-sm mb-6">
+              Data wrangling, predictive modeling, statistical inference, and executive dashboard storytelling.
+            </p>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-200">Microsoft Excel (Pivot, XLOOKUP, Stats)</span>
+                  <span class="text-cyan-400">95%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-width="95%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-200">Power BI (DAX &amp; Interactive Dashboards)</span>
+                  <span class="text-cyan-400">90%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-width="90%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-200">Python (Pandas, NumPy, Scikit-Learn, Seaborn)</span>
+                  <span class="text-cyan-400">88%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-width="88%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-200">R (ggplot2, dplyr), SPSS &amp; SQL</span>
+                  <span class="text-cyan-400">85%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-width="85%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">Excel</span>
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">Power BI</span>
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">Python</span>
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">R</span>
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">SQL</span>
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">SPSS</span>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Video & Visual Editing -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400 text-xl mb-5 shadow-neon">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Video &amp; Visual Editing</h3>
+            <p class="text-slate-400 text-xs sm:text-sm mb-6">
+              Smooth keyframe motion, clean audio isolation, shape masking, and eye-catching promotional graphics.
+            </p>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-200">CapCut (Keyframes, Cutouts, Noise Reduction)</span>
+                  <span class="text-cyan-400">94%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-width="94%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-200">Alight Motion (Custom Presets &amp; Masking)</span>
+                  <span class="text-cyan-400">89%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-width="89%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-200">VN Video Editor (Color Grading &amp; Transitions)</span>
+                  <span class="text-cyan-400">91%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-width="91%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-200">Canva (Event Posters &amp; Social Media Branding)</span>
+                  <span class="text-cyan-400">96%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-width="96%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">CapCut</span>
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">Alight Motion</span>
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">VN Editor</span>
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">Canva</span>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Website Creation -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400 text-xl mb-5 shadow-neon">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Website Creation</h3>
+            <p class="text-slate-400 text-xs sm:text-sm mb-6">
+              Responsive front-end architecture, interactive animations, modern glassmorphism UI, and clean code.
+            </p>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-200">HTML5 Semantic Architecture</span>
+                  <span class="text-cyan-400">94%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-width="94%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-200">CSS3, Tailwind CSS &amp; Custom Animations</span>
+                  <span class="text-cyan-400">91%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-width="91%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-200">Interactive JavaScript &amp; DOM Motion</span>
+                  <span class="text-cyan-400">87%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-width="87%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-slate-200">Mobile-First Responsive UI/UX Design</span>
+                  <span class="text-cyan-400">92%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style="width: 0%" data-width="92%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">HTML5</span>
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">CSS3</span>
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-[11px]">Responsive UI</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. SECTION 03: FILTERABLE PORTFOLIO & SHOWCASE                        -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-cyan-400 font-display text-xs tracking-widest uppercase">03 // Featured Work</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2 neon-text">Interactive Showcase</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterProjects('all', this)" class="filter-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-400 text-slate-950 shadow-neon transition">
+            All Work
+          </button>
+          <button onclick="filterProjects('analytics', this)" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 border border-cyan-500/30 text-slate-300 hover:border-cyan-400 transition">
+            Analytics
+          </button>
+          <button onclick="filterProjects('editing', this)" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 border border-cyan-500/30 text-slate-300 hover:border-cyan-400 transition">
+            Editing
+          </button>
+          <button onclick="filterProjects('web', this)" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 border border-cyan-500/30 text-slate-300 hover:border-cyan-400 transition">
+            Web Creation
+          </button>
+        </div>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        
+        <!-- Card 1: Analytics -->
+        <article data-category="analytics" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-cyan-950 via-slate-900 to-[#030712] p-6 flex flex-col justify-between border-b border-cyan-500/20 relative overflow-hidden">
+              <div class="flex justify-between items-center z-10">
+                <span class="px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 text-xs font-semibold">Power BI &amp; DAX</span>
+                <i class="fa-solid fa-chart-column text-cyan-400 text-2xl"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white z-10">Executive Retail &amp; Sales Intelligence</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Interactive multi-page Power BI dashboard analyzing regional revenue drivers, YoY variance with custom DAX measures, and automated KPI drill-downs.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">Power BI</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">DAX</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">Excel XLOOKUP</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openProjectModal('Executive Retail & Sales Intelligence', 'Data & Business Analytics', 'Designed an end-to-end business intelligence dashboard integrating raw transactional data into Power BI. Built dynamic DAX measures for margin analysis, customer segmentation, and forecasting.', ['Power BI', 'DAX', 'Microsoft Excel', 'Data Modeling'])" class="w-full py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/40 text-xs font-bold transition">
+              Inspect Case Study <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 2: Analytics -->
+        <article data-category="analytics" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-blue-950 via-slate-900 to-[#030712] p-6 flex flex-col justify-between border-b border-cyan-500/20">
+              <div class="flex justify-between items-center">
+                <span class="px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 text-xs font-semibold">Python &amp; R Studio</span>
+                <i class="fa-brands fa-python text-cyan-400 text-2xl"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">Predictive Churn &amp; Statistical Modeling</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Exploratory data analysis and classification pipeline using Pandas, NumPy, Scikit-Learn, and ggplot2 to identify key behavioral predictors and reduce churn.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">Python</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">Scikit-Learn</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">R (ggplot2)</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">SPSS</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openProjectModal('Predictive Churn & Statistical Modeling', 'Statistical & Predictive Analytics', 'Performed hypothesis testing in SPSS and R, followed by feature engineering and logistic regression/random forest modeling in Python (Pandas, Scikit-Learn, Seaborn) to pinpoint customer retention levers.', ['Python', 'Pandas & NumPy', 'Scikit-Learn', 'R (dplyr/ggplot2)', 'SPSS'])" class="w-full py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/40 text-xs font-bold transition">
+              Inspect Case Study <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3: Video Editing -->
+        <article data-category="editing" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-cyan-950 via-slate-900 to-[#030712] p-6 flex flex-col justify-between border-b border-cyan-500/20">
+              <div class="flex justify-between items-center">
+                <span class="px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 text-xs font-semibold">CapCut &amp; Alight Motion</span>
+                <i class="fa-solid fa-clapperboard text-cyan-400 text-2xl"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">Kinetic Reel &amp; Motion Cutout Edits</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-300 text-sm leading-relaxed">
+                High-retention short-form video edits featuring smooth velocity curves, custom Alight Motion shape masking, multi-layer cutouts, and studio-grade vocal noise reduction.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">CapCut Keyframes</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">Alight Motion</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">VN Editor</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openProjectModal('Kinetic Reel & Motion Cutout Edits', 'Video & Motion Editing', 'Crafted dynamic promotional reels and highlight edits utilizing custom keyframe graphs, precise subject cutouts, shape masking presets in Alight Motion, and crisp audio mastering in CapCut and VN.', ['CapCut Pro Workflows', 'Alight Motion Presets', 'Shape Masking', 'Noise Reduction'])" class="w-full py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/40 text-xs font-bold transition">
+              Inspect Workflow <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 4: Visual Design -->
+        <article data-category="editing" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-blue-950 via-slate-900 to-[#030712] p-6 flex flex-col justify-between border-b border-cyan-500/20">
+              <div class="flex justify-between items-center">
+                <span class="px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 text-xs font-semibold">Canva Brand Suite</span>
+                <i class="fa-solid fa-palette text-cyan-400 text-2xl"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">Event Posters &amp; Social Media Kits</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Cohesive visual identity kits, high-contrast event posters, carousel infographics, and promotional banners engineered for maximum digital engagement.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">Canva</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">Typography</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">Social Creatives</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openProjectModal('Event Posters & Social Media Kits', 'Visual & Graphic Design', 'Designed bold, modern promotional posters and social media campaigns combining strong typographic hierarchy, glowing color palettes, and clean visual storytelling.', ['Canva', 'Visual Hierarchy', 'Social Media Graphics', 'Brand Kits'])" class="w-full py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/40 text-xs font-bold transition">
+              Inspect Workflow <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 5: Website Creation -->
+        <article data-category="web" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-cyan-950 via-slate-900 to-[#030712] p-6 flex flex-col justify-between border-b border-cyan-500/20">
+              <div class="flex justify-between items-center">
+                <span class="px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 text-xs font-semibold">HTML5 • CSS3 • JS</span>
+                <i class="fa-solid fa-laptop-code text-cyan-400 text-2xl"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">Interactive Neon Web Experiences</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Custom-coded responsive websites featuring theatrical reveal animations, HTML5 particle canvases, glassmorphism layouts, and fluid mobile-first ergonomics.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">HTML5</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">Tailwind CSS</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">Vanilla JS</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openProjectModal('Interactive Neon Web Experiences', 'Front-End Website Creation', 'Built lightweight, zero-dependency interactive web interfaces with custom CSS keyframe transitions, canvas animations, and responsive grid systems optimized for all devices.', ['HTML5', 'CSS3 / Tailwind', 'JavaScript ES6+', 'UI/UX Design'])" class="w-full py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/40 text-xs font-bold transition">
+              Inspect Architecture <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 6: SQL & Analytics -->
+        <article data-category="analytics" class="project-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-gradient-to-br from-blue-950 via-slate-900 to-[#030712] p-6 flex flex-col justify-between border-b border-cyan-500/20">
+              <div class="flex justify-between items-center">
+                <span class="px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 text-xs font-semibold">SQL &amp; Excel</span>
+                <i class="fa-solid fa-database text-cyan-400 text-2xl"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-white">Relational Database &amp; Cohort Queries</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Complex multi-table SQL joins, CTEs, and window functions paired with automated Excel pivot reporting to uncover cohort retention and operational bottlenecks.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">SQL Queries</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">Pivot Tables</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-cyan-300">Cohort Analysis</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openProjectModal('Relational Database & Cohort Queries', 'Database & Business Intelligence', 'Engineered complex SQL queries utilizing CTEs, window functions, and aggregations to extract clean analytical views for executive Excel dashboards.', ['SQL', 'Window Functions', 'Microsoft Excel', 'Descriptive Statistics'])" class="w-full py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/40 text-xs font-bold transition">
+              Inspect Case Study <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. SECTION 04: INTERACTIVE CONTACT & DIRECT CONNECT                   -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 border border-cyan-400/35">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          <!-- Left: Direct Contact Details -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-cyan-400 font-display text-xs tracking-widest uppercase">04 // Get In Touch</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2 neon-text">Let's Collaborate</h2>
+              <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                Looking for data analytics insights, high-energy video editing, or a custom interactive website? Reach out directly via phone, LinkedIn, or send a quick message.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Phone Card -->
+              <div class="p-4 rounded-2xl bg-[#040a17] border border-cyan-500/25 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Direct Phone / WhatsApp</p>
+                    <a href="tel:+918792135634" class="text-white font-semibold text-sm sm:text-base hover:text-cyan-400 transition">
+                      +91 8792135634
+                    </a>
+                  </div>
+                </div>
+                <button onclick="copyToClipboard('8792135634', 'Phone number 8792135634 copied!')" class="p-2.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 transition" title="Copy Phone Number">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+
+              <!-- LinkedIn Card -->
+              <a href="https://www.linkedin.com/in/yashwanth-naidu-a-s-72b7a2390?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-[#040a17] border border-cyan-500/25 hover:border-cyan-400 flex items-center justify-between gap-3 transition group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400">
+                    <i class="fa-brands fa-linkedin-in text-lg"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">LinkedIn Profile</p>
+                    <p class="text-white font-semibold text-sm sm:text-base group-hover:text-cyan-400 transition">
+                      Yashwanth Naidu A S
+                    </p>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
+              </a>
+
+              <!-- Location Card -->
+              <div class="p-4 rounded-2xl bg-[#040a17] border border-cyan-500/25 flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-400">Location</p>
+                  <p class="text-white font-semibold text-sm sm:text-base">Anekal, Bengaluru, Karnataka</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Quick Message Form -->
+          <div class="lg:col-span-7 bg-[#040a17]/90 rounded-2xl p-6 sm:p-8 border border-cyan-500/20">
+            <h3 class="font-display text-lg font-bold text-white mb-5">Send a Quick Inquiry</h3>
+            <form id="contact-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Your Name</label>
+                  <input type="text" id="sender-name" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500 transition" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Service Needed</label>
+                  <select id="service-type" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white transition">
+                    <option value="Data & Business Analytics">Data &amp; Business Analytics</option>
+                    <option value="Video & Visual Editing">Video &amp; Visual Editing</option>
+                    <option value="Website Creation">Website Creation</option>
+                    <option value="General Collaboration">General Collaboration</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Project Details / Message</label>
+                <textarea id="sender-message" rows="4" required placeholder="Tell me about your data project, video edit, or website idea..." class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500 transition"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 font-bold text-sm sm:text-base shadow-neon hover:shadow-neon-strong transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 9. FOOTER                                                             -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-cyan-500/20 py-8 px-4 text-center text-xs sm:text-sm text-slate-400">
+    <p class="font-display text-white tracking-wider mb-1">YASHWANTH NAIDU A S</p>
+    <p>Business &amp; Data Analyst • Creative Video Editor • Web Creator</p>
+    <p class="mt-2 text-slate-500">&copy; <span id="year"></span> Yashwanth Naidu A S. All rights reserved.</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 10. PROJECT CASE STUDY MODAL                                          -->
+  <!-- ===================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-cyan-400 shadow-neon-strong relative">
+      <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-cyan-400 text-slate-300 hover:text-slate-950 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span id="modal-category" class="text-xs font-display uppercase tracking-widest text-cyan-400">Category</span>
+      <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-bold text-white mt-1 mb-4">Project Title</h3>
+      <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mb-5">Description</p>
+      <div>
+        <p class="text-xs font-semibold text-slate-400 uppercase mb-2">Tools &amp; Technologies</p>
+        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 11. INTERACTIVE JAVASCRIPT ENGINE                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // -----------------------------------------------------------------------
+    // A. STAGE CURTAIN OPENING CONTROLLER (AUTO + CLICK / TAP / KEYPRESS + REPLAY)
+    // -----------------------------------------------------------------------
+    function openCurtainsNow() {
+      const overlay = document.getElementById('curtain-overlay');
+      const left = document.getElementById('curtain-left');
+      const right = document.getElementById('curtain-right');
+      const content = document.getElementById('curtain-content');
+      if (!overlay) return;
+
+      content.classList.add('curtain-fade-out');
+      left.classList.add('curtain-open-left');
+      right.classList.add('curtain-open-right');
+      overlay.style.pointerEvents = 'none';
+
+      setTimeout(() => {
+        overlay.style.display = 'none';
+      }, 1150);
+    }
+
+    function replayCurtains() {
+      const overlay = document.getElementById('curtain-overlay');
+      const left = document.getElementById('curtain-left');
+      const right = document.getElementById('curtain-right');
+      const content = document.getElementById('curtain-content');
+
+      // Reset classes and re-trigger CSS keyframe animation
+      overlay.style.display = 'flex';
+      overlay.style.pointerEvents = 'auto';
+      overlay.style.animation = 'none';
+      left.classList.remove('curtain-open-left');
+      right.classList.remove('curtain-open-right');
+      content.classList.remove('curtain-fade-out');
+
+      left.style.animation = 'none';
+      right.style.animation = 'none';
+      content.style.animation = 'none';
+
+      void overlay.offsetWidth; // Force reflow
+
+      overlay.style.animation = 'curtainOverlayPassThrough 2.6s forwards';
+      left.style.animation = 'curtainSlideLeft 2.5s cubic-bezier(0.77, 0, 0.175, 1) forwards';
+      right.style.animation = 'curtainSlideRight 2.5s cubic-bezier(0.77, 0, 0.175, 1) forwards';
+      content.style.animation = 'curtainBadgeFade 2.2s ease-out forwards';
+    }
+
+    (function initCurtains() {
+      const overlay = document.getElementById('curtain-overlay');
+      if (!overlay) return;
+
+      overlay.addEventListener('click', openCurtainsNow);
+      document.addEventListener('keydown', (e) => {
+        if (overlay.style.display !== 'none' && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) {
+          openCurtainsNow();
+        }
+      });
+    })();
+
+    // -----------------------------------------------------------------------
+    // B. DYNAMIC TYPING EFFECT IN HERO SECTION
+    // -----------------------------------------------------------------------
+    (function initTypingEffect() {
+      const roles = [
+        'Business & Data Analyst',
+        'Creative Video & Motion Editor',
+        'Interactive Website Creator',
+        'Power BI & Python Enthusiast'
+      ];
+      const target = document.getElementById('typing-text');
+      let roleIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+
+      function typeLoop() {
+        const currentRole = roles[roleIdx];
+        if (isDeleting) {
+          target.textContent = currentRole.substring(0, charIdx - 1);
+          charIdx--;
+        } else {
+          target.textContent = currentRole.substring(0, charIdx + 1);
+          charIdx++;
+        }
+
+        let speed = isDeleting ? 45 : 85;
+
+        if (!isDeleting && charIdx === currentRole.length) {
+          speed = 1800;
+          isDeleting = true;
+        } else if (isDeleting && charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          speed = 350;
+        }
+
+        setTimeout(typeLoop, speed);
+      }
+
+      typeLoop();
+    })();
+
+    // -----------------------------------------------------------------------
+    // D. PORTFOLIO CATEGORY FILTERING & MODAL PREVIEW
+    // -----------------------------------------------------------------------
+    function filterProjects(category, activeBtn) {
+      const cards = document.querySelectorAll('.project-card');
+      const tabs = document.querySelectorAll('.filter-tab');
+
+      tabs.forEach(tab => {
+        tab.className = 'filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 border border-cyan-500/30 text-slate-300 hover:border-cyan-400 transition';
+      });
+      if (activeBtn) {
+        activeBtn.className = 'filter-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-400 text-slate-950 shadow-neon transition';
+      }
+
+      cards.forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function openProjectModal(title, category, desc, tags) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-category').textContent = category;
+      document.getElementById('modal-desc').textContent = desc;
+
+      const tagsContainer = document.getElementById('modal-tags');
+      tagsContainer.innerHTML = '';
+      tags.forEach(t => {
+        const span = document.createElement('span');
+        span.className = 'px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-medium';
+        span.textContent = t;
+        tagsContainer.appendChild(span);
+      });
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+
+    // -----------------------------------------------------------------------
+    // E. CLIPBOARD COPY, TOAST NOTIFICATION & CONTACT FORM
+    // -----------------------------------------------------------------------
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2800);
+    }
+
+    function copyToClipboard(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Number: ' + text);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const service = document.getElementById('service-type').value;
+      showToast(`Thanks ${name}! Your ${service} inquiry is ready.`);
+      e.target.reset();
+    });
+
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // -----------------------------------------------------------------------
+    // F. SCROLL REVEAL & SKILL BAR ANIMATION OBSERVER
+    // -----------------------------------------------------------------------
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+            bar.style.width = bar.getAttribute('data-width');
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // -----------------------------------------------------------------------
+    // G. INTERACTIVE NEON PARTICLE NETWORK CANVAS BACKGROUND
+    // -----------------------------------------------------------------------
+    (function initNeonCanvas() {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, particles;
+      const mouse = { x: null, y: null };
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(Math.floor((width * height) / 18000), 65);
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 0.8
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        if (mouse.x !== null && mouse.y !== null) {
+          const grad = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, 260);
+          grad.addColorStop(0, 'rgba(0, 243, 255, 0.08)');
+          grad.addColorStop(1, 'rgba(3, 7, 18, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0, 243, 255, 0.65)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(0, 243, 255, ${0.15 * (1 - dist / 130)})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      animate();
+    })();
+  </script>
+</body>
+</html>
